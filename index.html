@@ -1,74 +1,113 @@
 <!doctype html>
-<!--
-  Adriana Alarcon Taxes LLC · sitio en construcción por DGP Global Group.
-  Para Codex o Claude: lee AGENTS.md y CONTEXTO-DGP.md antes de empezar.
--->
+<!-- Generado por src/build.mjs. Edita ese archivo, no este. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adriana Alarcon Taxes LLC · Próximamente</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1020">
-
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#0b1020; --tx:#eef2ff; --tx2:#a3acc8; --ln:rgba(255,255,255,.1); --a1:#4f6bff; --a2:#22d3ee; }
-  * { box-sizing:border-box; }
-  html, body { height:100%; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; align-content:center; padding:28px 18px; background:var(--bg); color:var(--tx);
-    font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-  /* luz de fondo que se mueve despacio */
-  .fondo { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
-  .fondo i { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
-  .fondo i:nth-child(1) { width:55vmax; height:55vmax; left:-18vmax; top:-22vmax; background:radial-gradient(circle,var(--a1),transparent 65%); animation:flota 22s ease-in-out infinite alternate; }
-  .fondo i:nth-child(2) { width:45vmax; height:45vmax; right:-16vmax; bottom:-20vmax; background:radial-gradient(circle,var(--a2),transparent 65%); opacity:.35; animation:flota 28s ease-in-out infinite alternate-reverse; }
-  .fondo::after { content:''; position:absolute; inset:0; background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px); background-size:56px 56px;
-    mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%); -webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 70%); opacity:.35; }
-  main { width:100%; max-width:560px; text-align:center; }
-  .logo { display:block; max-width:200px; max-height:120px; object-fit:contain; margin:0 auto 30px; filter:drop-shadow(0 12px 30px rgba(0,0,0,.35)); animation:sube .8s cubic-bezier(.23,1,.32,1) both; }
-  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:40px; border:1px solid var(--ln); background:rgba(255,255,255,.04);
-    font-size:12.5px; font-weight:600; letter-spacing:.04em; color:var(--tx2); animation:sube .8s .08s cubic-bezier(.23,1,.32,1) both; }
-  .chip b { width:8px; height:8px; border-radius:50%; background:var(--a2); box-shadow:0 0 0 0 rgba(34,211,238,.6); animation:late 2s ease-out infinite; }
-  h1 { font-size:clamp(34px,7vw,58px); line-height:1.05; letter-spacing:-.035em; font-weight:800; margin:22px 0 14px; animation:sube .8s .14s cubic-bezier(.23,1,.32,1) both;
-    background:linear-gradient(120deg,#fff 30%,#c7d2fe 60%,#a5f3fc); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  p { margin:0 auto; max-width:440px; color:var(--tx2); font-size:16.5px; line-height:1.65; animation:sube .8s .2s cubic-bezier(.23,1,.32,1) both; }
-  .barra { position:relative; width:min(320px,80%); height:6px; margin:34px auto 0; border-radius:10px; background:rgba(255,255,255,.08); overflow:hidden; animation:sube .8s .26s cubic-bezier(.23,1,.32,1) both; }
-  .barra::before { content:''; position:absolute; inset:0; width:68%; border-radius:inherit; background:linear-gradient(90deg,var(--a1),var(--a2)); }
-  .barra::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:translateX(-100%); animation:brillo 2.4s ease-in-out infinite; }
-  .acciones { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:34px; animation:sube .8s .32s cubic-bezier(.23,1,.32,1) both; }
-  .btn { display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:0 20px; border-radius:14px; font-weight:600; font-size:14.5px; text-decoration:none; color:var(--tx);
-    border:1px solid var(--ln); background:rgba(255,255,255,.05); transition:transform .2s cubic-bezier(.23,1,.32,1), background .2s ease, border-color .2s ease; }
-  .btn:hover { transform:translateY(-2px); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2); }
-  .btn:focus-visible { outline:2px solid var(--a2); outline-offset:3px; }
-  .btn.pri { background:linear-gradient(135deg,var(--a1),#3b82f6); border-color:transparent; box-shadow:0 12px 30px -12px rgba(79,107,255,.8); }
-  .en { margin-top:26px; font-size:13.5px; color:var(--tx2); opacity:.8; animation:sube .8s .38s cubic-bezier(.23,1,.32,1) both; }
-  footer { margin-top:46px; font-size:12px; animation:sube .8s .44s cubic-bezier(.23,1,.32,1) both; }
-  footer a { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:30px; color:var(--tx2); font-weight:600; text-decoration:none; transition:background .2s ease, color .2s ease; }
-  footer a:hover, footer a:focus-visible { background:rgba(255,255,255,.07); color:var(--tx); outline:none; }
-  footer img { width:18px; height:18px; border-radius:5px; }
-  @keyframes sube { from { opacity:0; transform:translateY(14px); } }
-  @keyframes flota { to { transform:translate(8vmax,6vmax) scale(1.1); } }
-  @keyframes late { 70%,100% { box-shadow:0 0 0 10px rgba(34,211,238,0); } }
-  @keyframes brillo { to { transform:translateX(100%); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taxes, ITIN y LLC en Austin, TX | Adriana Alarcon Taxes</title>
+<meta name="description" content="Impuestos personales y corporativos, ITIN, LLC, S-Corp, C-Corp, convenios con el IRS y planificación fiscal en Austin, Texas. Escríbenos por WhatsApp.">
+<link rel="canonical" href="https://adrianaalarcon.dgp-link.com/">
+<link rel="alternate" hreflang="es" href="https://adrianaalarcon.dgp-link.com/">
+<link rel="alternate" hreflang="en" href="https://adrianaalarcon.dgp-link.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://adrianaalarcon.dgp-link.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adriana Alarcon Taxes LLC">
+<meta property="og:title" content="Taxes, ITIN y LLC en Austin, TX | Adriana Alarcon Taxes">
+<meta property="og:description" content="Impuestos personales y corporativos, ITIN, LLC, S-Corp, C-Corp, convenios con el IRS y planificación fiscal en Austin, Texas. Escríbenos por WhatsApp.">
+<meta property="og:url" content="https://adrianaalarcon.dgp-link.com/">
+<meta property="og:locale" content="es_US">
+<meta property="og:image" content="https://adrianaalarcon.dgp-link.com/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","@id":"https://adrianaalarcon.dgp-link.com/#negocio","name":"Adriana Alarcon Taxes LLC","url":"https://adrianaalarcon.dgp-link.com/","logo":"https://adrianaalarcon.dgp-link.com/assets/logo/icono-512.png","image":"https://adrianaalarcon.dgp-link.com/assets/og.jpg","telephone":"+13468739722","email":"adrianalarcontaxes@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Austin","addressRegion":"TX","addressCountry":"US"},"areaServed":{"@type":"City","name":"Austin"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Impuestos personales","description":"Tu declaración federal, con cada crédito y deducción que te corresponde."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Impuestos corporativos","description":"Declaraciones para LLC, S-Corp y C-Corp, presentadas a tiempo."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Número ITIN","description":"Para declarar impuestos si no tienes Seguro Social."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"LLC, S-Corp y C-Corp","description":"Elige la estructura correcta y ábrela con orden desde el inicio."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Asesoría y convenios con el IRS","description":"Si debes o te llegó una carta, hay un camino para resolverlo."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Planificación fiscal estratégica","description":"Decisiones durante el año que bajan lo que pagas en abril."}}]}}</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/logo/icono-180.png">
+<link rel="preload" href="/assets/fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mov");setTimeout(function(){window.__ok||document.documentElement.classList.remove("mov")},3000)}</script>
+<link rel="stylesheet" href="/assets/css/estilos.css?v=43c217c8">
 </head>
-<body>
-  <div class="fondo" aria-hidden="true"><i></i><i></i></div>
-  <main>
-    
-    <span class="chip"><b aria-hidden="true"></b>Muy pronto</span>
-    <h1>Adriana Alarcon Taxes LLC</h1>
-    <p>Estamos preparando nuestro nuevo sitio web. Muy pronto vas a poder conocer todo lo que tenemos para ti.</p>
-    <div class="barra" role="img" aria-label="Sitio en construcción"></div>
-    <div class="acciones">
-      <a class="btn pri" href="https://wa.me/3468739722" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbenos por WhatsApp</a>
-      <a class="btn" href="mailto:adrianalarcontaxes@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>adrianalarcontaxes@gmail.com</a>
-    </div>
-    <p class="en" lang="en">Our new website is coming soon.</p>
-    <footer><a href="https://dgpglobalgroup.com" target="_blank" rel="noopener"><img src="https://adv.dgp-link.com/icon-192.png" alt="">Powered by DGP Global Group</a></footer>
-  </main>
+<body class="p-inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <a class="nav__logo" href="/" aria-label="Adriana Alarcon Taxes LLC, inicio"><svg class="logo" viewBox="0 0 960 224" aria-hidden="true"><g><path class="m-b" d="M72 0L157 224L128 224L57 39ZM145 0L231 224L202 224L130 39Z"/><circle class="m-p" cx="46.5" cy="178.5" r="46"/></g><path class="m-p" fill-rule="evenodd" transform="translate(250 80) scale(.3)" d="M50 252L98 66H105L58 252ZM97 63H131L197 252H163ZM64 199H150V206H62ZM222 63H254V252H222ZM254 63H268C326 63 362 99 362 157C362 216 326 252 268 252H254V245H262C304 245 328 214 328 157C328 101 304 70 262 70H254ZM389 63H421V252H389ZM421 63H462C505 63 529 84 529 121C529 158 505 182 462 182H421V175H455C482 175 496 156 496 121C496 88 482 70 455 70H421ZM438 180H473L531 252H494ZM559 63H591V252H559ZM620 252L668 66H675L628 252ZM667 63H701L767 252H733ZM634 199H720V206H632ZM792 63H799V252H792ZM792 63H824L935 252H903ZM928 63H935V252H928ZM960 252L1008 66H1015L968 252ZM1007 63H1041L1107 252H1073ZM974 199H1060V206H972ZM1220 252L1268 66H1275L1228 252ZM1267 63H1301L1367 252H1333ZM1234 199H1320V206H1232ZM1393 63H1425V252H1393ZM1425 245H1503V252H1425ZM1524 252L1572 66H1579L1532 252ZM1571 63H1605L1671 252H1637ZM1538 199H1624V206H1536ZM1698 63H1730V252H1698ZM1730 63H1771C1814 63 1838 84 1838 121C1838 158 1814 182 1771 182H1730V175H1764C1791 175 1805 156 1805 121C1805 88 1791 70 1764 70H1730ZM1747 180H1782L1840 252H1803ZM2022 85C2005 68 1984 59 1960 59C1903 59 1864 99 1864 157C1864 216 1903 256 1960 256C1984 256 2005 247 2022 230L2017 225C2002 241 1984 249 1964 249C1924 249 1899 214 1899 157C1899 101 1924 66 1964 66C1984 66 2002 74 2017 90ZM2132 59C2189 59 2228 99 2228 157C2228 216 2189 256 2132 256C2075 256 2037 216 2037 157C2037 99 2075 59 2132 59ZM2132 66C2095 66 2072 101 2072 157C2072 214 2095 249 2132 249C2170 249 2194 214 2194 157C2194 101 2170 66 2132 66ZM2254 63H2261V252H2254ZM2254 63H2286L2397 252H2365ZM2390 63H2397V252H2390Z"/></svg></a>
+  <nav class="nav__menu" id="menu" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/nosotros/">Por qué elegirnos</a>
+    <a href="/contacto/">Contacto</a>
+    <a class="nav__tel" href="tel:+13468739722">(346) 873-9722</a>
+    <div class="idioma"><b aria-current="true">ES</b><a href="/en/" hreflang="en" lang="en" aria-label="View in English">EN</a></div>
+  </nav>
+  <a class="btn btn--nav" href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20informaci%C3%B3n%20sobre%20mis%20impuestos." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg><span>WhatsApp</span></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-abrir="Abrir menú" data-cerrar="Cerrar menú"><i></i><i></i></button>
+</header>
+<main id="contenido">
+
+<section class="hero">
+  <div class="hero__txt">
+    <h1><span class="ln"><span>Impuestos claros</span></span> <span class="ln"><span>para tu familia</span></span> <span class="ln"><span>y tu negocio</span></span> <span class="ln"><span>en Austin</span></span></h1>
+    <p data-h>Taxes personales y corporativos, ITIN, apertura de empresas y convenios con el IRS, con atención personalizada y confidencial.</p>
+    <div class="acciones" data-h><a class="btn " href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20informaci%C3%B3n%20sobre%20mis%20impuestos." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg><span>Escribir por WhatsApp</span></a><a class="enlace" href="/servicios/">Ver servicios</a></div>
+  </div>
+  <div class="ventana">
+    <div class="barra barra--1"><img src="/assets/img/austin-1000.webp" srcset="/assets/img/austin-1000.webp 1000w, /assets/img/austin-1800.webp 1800w" sizes="(max-width:900px) 130vw, 1100px" width="1800" height="1125" alt="Centro de Austin, Texas, al anochecer sobre el río Colorado" fetchpriority="high"></div>
+    <div class="barra barra--2"><img src="/assets/img/austin-1000.webp" srcset="/assets/img/austin-1000.webp 1000w, /assets/img/austin-1800.webp 1800w" sizes="(max-width:900px) 130vw, 1100px" width="1800" height="1125" alt="" aria-hidden="true"></div>
+    <a class="punto" href="#fechas"><b data-dias>24</b><span data-dias-txt data-s="día para el" data-p="días para el">días para el</span><time data-dias-fecha>15 de enero</time><small>Próxima fecha de impuestos</small></a>
+  </div>
+</section>
+
+<section class="serv" id="servicios">
+  <div class="cab"><h2>Todo lo que el IRS te pide, resuelto en un solo lugar.</h2></div>
+  <div class="serv__cols">
+    <div class="serv__marco" aria-hidden="true"><img src="/assets/img/personales-700.webp" srcset="/assets/img/personales-700.webp 700w, /assets/img/personales-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="800" alt="" loading="lazy" decoding="async" class="on"><img src="/assets/img/corporativos-700.webp" srcset="/assets/img/corporativos-700.webp 700w, /assets/img/corporativos-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="1800" alt="" loading="lazy" decoding="async"><img src="/assets/img/itin-700.webp" srcset="/assets/img/itin-700.webp 700w, /assets/img/itin-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="801" alt="" loading="lazy" decoding="async"><img src="/assets/img/empresas-700.webp" srcset="/assets/img/empresas-700.webp 700w, /assets/img/empresas-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="801" alt="" loading="lazy" decoding="async"><img src="/assets/img/irs-700.webp" srcset="/assets/img/irs-700.webp 700w, /assets/img/irs-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="800" alt="" loading="lazy" decoding="async"><img src="/assets/img/planificacion-700.webp" srcset="/assets/img/planificacion-700.webp 700w, /assets/img/planificacion-1200.webp 1200w" sizes="(max-width:900px) 1px, 38vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></div>
+    <ul class="serv__lista"><li><a href="/servicios/#personales" class="on"><h3>Impuestos personales</h3><p>Tu declaración federal, con cada crédito y deducción que te corresponde.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li><li><a href="/servicios/#corporativos"><h3>Impuestos corporativos</h3><p>Declaraciones para LLC, S-Corp y C-Corp, presentadas a tiempo.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li><li><a href="/servicios/#itin"><h3>Número ITIN</h3><p>Para declarar impuestos si no tienes Seguro Social.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li><li><a href="/servicios/#empresas"><h3>LLC, S-Corp y C-Corp</h3><p>Elige la estructura correcta y ábrela con orden desde el inicio.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li><li><a href="/servicios/#irs"><h3>Asesoría y convenios con el IRS</h3><p>Si debes o te llegó una carta, hay un camino para resolverlo.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li><li><a href="/servicios/#planificacion"><h3>Planificación fiscal estratégica</h3><p>Decisiones durante el año que bajan lo que pagas en abril.</p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></li></ul>
+  </div>
+</section>
+
+<section class="por" id="por-que">
+  <div class="cab cab--claro"><h2>Por qué hacer tus taxes con nosotros</h2></div>
+  <ol class="por__barras"><li><i aria-hidden="true"></i><h3>Maximizas tus créditos y deducciones</h3><p>Revisamos tu caso completo para incluir todo lo que la ley te permite.</p></li><li><i aria-hidden="true"></i><h3>Evitas multas e intereses del IRS</h3><p>Presentamos a tiempo y te avisamos antes de cada fecha.</p></li><li><i aria-hidden="true"></i><h3>Mantienes tu historial fiscal en buen estado</h3><p>Un historial limpio ayuda cuando pides un crédito, una hipoteca o un trámite.</p></li><li><i aria-hidden="true"></i><h3>Planificas mejor tu economía y el crecimiento del negocio</h3><p>Con números claros decides cuándo ahorrar, invertir o contratar.</p></li></ol>
+</section>
+
+<section class="trato">
+  <div class="trato__foto corte" data-corte><img src="/assets/img/consulta-900.webp" srcset="/assets/img/consulta-900.webp 900w, /assets/img/consulta-1800.webp 1800w" sizes="(max-width:900px) 100vw, 58vw" width="1800" height="1200" alt="Asesora conversa con una clienta en su oficina" loading="lazy" decoding="async" data-par></div>
+  <div class="trato__txt">
+    <h2>Atención profesional y personalizada</h2>
+    <p>Hablas con quien prepara tu declaración. Te explicamos cada número en palabras sencillas y te decimos qué hacer después.</p>
+    <h2>Confidencialidad garantizada</h2>
+    <p>Tu información se usa solo para tu trámite. Nunca te pediremos tu Seguro Social ni tu ITIN por este sitio.</p>
+    <a class="enlace" href="/nosotros/">Conocer cómo trabajamos</a>
+  </div>
+</section>
+
+<section class="comp">
+  <div class="cab"><h2>LLC, S-Corp o C-Corp: en qué se diferencian</h2><p>Una guía rápida. La mejor opción depende de tus números, y eso lo vemos contigo.</p></div>
+  <table><thead><tr><td></td><th scope="col">LLC</th><th scope="col">S-Corp</th><th scope="col">C-Corp</th></tr></thead><tbody><tr><th scope="row">Cómo paga impuestos</th><td data-c="LLC">La ganancia pasa a tu declaración personal.</td><td data-c="S-Corp">La ganancia pasa a los dueños. Quien trabaja en ella cobra un salario razonable.</td><td data-c="C-Corp">La empresa paga 21 % federal. Los dividendos pagan impuesto aparte.</td></tr><tr><th scope="row">Qué presenta</th><td data-c="LLC">Schedule C con un solo dueño, 1065 con socios</td><td data-c="S-Corp">1120-S y un K-1 por cada dueño</td><td data-c="C-Corp">1120</td></tr><tr><th scope="row">Quién puede ser dueño</th><td data-c="LLC">Una o más personas, residentes o extranjeras</td><td data-c="S-Corp">Hasta 100 accionistas, ciudadanos o residentes</td><td data-c="C-Corp">Sin límite, residentes o extranjeros</td></tr><tr><th scope="row">Suele convenir si</th><td data-c="LLC">Empiezas y quieres algo simple</td><td data-c="S-Corp">Ya tienes ganancias estables</td><td data-c="C-Corp">Buscas inversionistas o reinvertir la ganancia</td></tr></tbody></table>
+  <a class="enlace" href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20saber%20qu%C3%A9%20estructura%20le%20conviene%20a%20mi%20negocio." target="_blank" rel="noopener">Preguntar cuál me conviene</a>
+</section>
+
+<section class="fechas" id="fechas">
+  <div class="fechas__foto corte corte--izq" data-corte><img src="/assets/img/capitolio-700.webp" srcset="/assets/img/capitolio-700.webp 700w, /assets/img/capitolio-1200.webp 1200w" sizes="(max-width:900px) 100vw, 40vw" width="1200" height="1500" alt="Capitolio de Texas en Austin con las banderas de Estados Unidos y Texas" loading="lazy" decoding="async" data-par></div>
+  <div class="fechas__txt"><h2>Las próximas fechas de impuestos</h2><ol data-fechas><li class="fecha es-prox"><time datetime="2027-01-15">15 de enero</time><div><strong>Cuarto pago estimado del año anterior</strong><span>Independientes y dueños de negocio</span></div></li><li class="fecha"><time datetime="2027-02-01">1 de febrero</time><div><strong>Entrega de formularios W-2 y 1099-NEC</strong><span>Negocios con empleados o contratistas</span></div></li><li class="fecha"><time datetime="2027-03-15">15 de marzo</time><div><strong>Declaraciones 1120-S y 1065</strong><span>S-Corp y LLC con socios</span></div></li><li class="fecha"><time datetime="2027-04-15">15 de abril</time><div><strong>Declaraciones 1040 y 1120, y primer pago estimado</strong><span>Personas, independientes y C-Corp</span></div></li><li class="fecha"><time datetime="2027-05-17">17 de mayo</time><div><strong>Reporte anual de Franchise Tax de Texas</strong><span>LLC y corporaciones registradas en Texas</span></div></li></ol><p class="nota">Fechas generales. La tuya puede cambiar por extensiones o por el año fiscal de tu empresa.</p></div>
+</section>
+<section class="cierre"><div class="cierre__foto"><img src="/assets/img/lago-900.webp" srcset="/assets/img/lago-900.webp 900w, /assets/img/lago-1800.webp 1800w" sizes="100vw" width="1800" height="1440" alt="Centro de Austin reflejado en el lago Lady Bird" loading="lazy" decoding="async" data-par></div><div class="cierre__panel"><h2>Cuéntanos tu caso y te decimos por dónde empezar.</h2><p>Escribe o llama. Atendemos a personas y negocios en Austin, Texas.</p><div class="acciones"><a class="btn btn--blanco" href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20informaci%C3%B3n%20sobre%20mis%20impuestos." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg><span>Escribir por WhatsApp</span></a><a class="enlace enlace--claro" href="tel:+13468739722">(346) 873-9722</a></div></div></section>
+</main>
+<footer class="pie">
+  <div class="pie__cols">
+    <svg class="pie__logo" viewBox="0 0 590 304" role="img" aria-label="Adriana Alarcon"><g transform="translate(185 0)"><path class="m-b" d="M72 0L157 224L128 224L57 39ZM145 0L231 224L202 224L130 39Z"/><circle class="m-p" cx="46.5" cy="178.5" r="46"/></g><path class="m-p" fill-rule="evenodd" transform="translate(-11.5 236) scale(.25)" d="M50 252L98 66H105L58 252ZM97 63H131L197 252H163ZM64 199H150V206H62ZM222 63H254V252H222ZM254 63H268C326 63 362 99 362 157C362 216 326 252 268 252H254V245H262C304 245 328 214 328 157C328 101 304 70 262 70H254ZM389 63H421V252H389ZM421 63H462C505 63 529 84 529 121C529 158 505 182 462 182H421V175H455C482 175 496 156 496 121C496 88 482 70 455 70H421ZM438 180H473L531 252H494ZM559 63H591V252H559ZM620 252L668 66H675L628 252ZM667 63H701L767 252H733ZM634 199H720V206H632ZM792 63H799V252H792ZM792 63H824L935 252H903ZM928 63H935V252H928ZM960 252L1008 66H1015L968 252ZM1007 63H1041L1107 252H1073ZM974 199H1060V206H972ZM1220 252L1268 66H1275L1228 252ZM1267 63H1301L1367 252H1333ZM1234 199H1320V206H1232ZM1393 63H1425V252H1393ZM1425 245H1503V252H1425ZM1524 252L1572 66H1579L1532 252ZM1571 63H1605L1671 252H1637ZM1538 199H1624V206H1536ZM1698 63H1730V252H1698ZM1730 63H1771C1814 63 1838 84 1838 121C1838 158 1814 182 1771 182H1730V175H1764C1791 175 1805 156 1805 121C1805 88 1791 70 1764 70H1730ZM1747 180H1782L1840 252H1803ZM2022 85C2005 68 1984 59 1960 59C1903 59 1864 99 1864 157C1864 216 1903 256 1960 256C1984 256 2005 247 2022 230L2017 225C2002 241 1984 249 1964 249C1924 249 1899 214 1899 157C1899 101 1924 66 1964 66C1984 66 2002 74 2017 90ZM2132 59C2189 59 2228 99 2228 157C2228 216 2189 256 2132 256C2075 256 2037 216 2037 157C2037 99 2075 59 2132 59ZM2132 66C2095 66 2072 101 2072 157C2072 214 2095 249 2132 249C2170 249 2194 214 2194 157C2194 101 2170 66 2132 66ZM2254 63H2261V252H2254ZM2254 63H2286L2397 252H2365ZM2390 63H2397V252H2390Z"/></svg>
+    <ul><li><a href="/servicios/#personales">Impuestos personales</a></li><li><a href="/servicios/#corporativos">Impuestos corporativos</a></li><li><a href="/servicios/#itin">Número ITIN</a></li><li><a href="/servicios/#empresas">LLC, S-Corp y C-Corp</a></li><li><a href="/servicios/#irs">Asesoría y convenios con el IRS</a></li><li><a href="/servicios/#planificacion">Planificación fiscal estratégica</a></li></ul>
+    <ul><li><a href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20informaci%C3%B3n%20sobre%20mis%20impuestos." target="_blank" rel="noopener">WhatsApp (346) 873-9722</a></li><li><a href="mailto:adrianalarcontaxes@gmail.com">adrianalarcontaxes@gmail.com</a></li><li>Austin, Texas</li><li><a href="/nosotros/">Por qué elegirnos</a></li><li><a href="/contacto/">Contacto</a></li></ul>
+  </div>
+  <div class="pie__fin"><p>© 2026 Adriana Alarcon Taxes LLC</p><p>La información de este sitio es general y no reemplaza una asesoría sobre tu caso.</p><p>Diseñado por <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener">DGP Global Group</a></p></div>
+</footer>
+<a class="flota" href="https://wa.me/13468739722?text=Hola%2C%20Adriana.%20Quiero%20informaci%C3%B3n%20sobre%20mis%20impuestos." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg></a>
+<script src="/assets/vendor/gsap.min.js?v=ff86cb55" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js?v=2e3b8c36" defer></script>
+<script src="/assets/vendor/lenis.min.js?v=68e5d18b" defer></script>
+<script src="/assets/js/fechas.js?v=68d28977" defer></script>
+<script src="/assets/js/main.js?v=fc0f7b0e" defer></script>
+<script type="application/json" id="textos-fechas">{"q4":["Cuarto pago estimado del año anterior","Independientes y dueños de negocio"],"w2":["Entrega de formularios W-2 y 1099-NEC","Negocios con empleados o contratistas"],"pass":["Declaraciones 1120-S y 1065","S-Corp y LLC con socios"],"abril":["Declaraciones 1040 y 1120, y primer pago estimado","Personas, independientes y C-Corp"],"texas":["Reporte anual de Franchise Tax de Texas","LLC y corporaciones registradas en Texas"],"q2":["Segundo pago estimado","Independientes y dueños de negocio"],"sept":["Tercer pago estimado y prórrogas de 1120-S y 1065","Independientes, S-Corp y LLC con socios"],"oct":["Prórrogas de 1040 y 1120","Quien pidió extensión en abril"]}</script>
 </body>
 </html>
