@@ -37,3 +37,12 @@ Los textos y páginas están en `src/build.mjs` (español e inglés juntos). Des
 
 ## Página de entrega
 `/entrega/` y `/en/entrega/` salen de `src/build.mjs` (noindex, fuera del menú y del sitemap). El kit (PDF, PNG, QR y capturas) se genera con `src/kit.mjs`: si cambian teléfono, correo o servicios, hay que correrlo de nuevo antes de `src/build.mjs`.
+
+## Versión con más movimiento y fotografía
+- **Portada (`.hero`, clase `cine`):** escena fija de 120svh de recorrido. `--g` hace crecer las barras al cargar; `--e` las abre con el scroll hasta llenar la pantalla. Sin movimiento o en pantallas bajas queda quieta y el título pasa debajo.
+- **Servicios en celular:** tarjetas con foto (`position:sticky`) que se apilan; panel con el corte del logo, alternando azul y marino. En computadora, la lista cambia la foto al pasar el cursor y al bajar.
+- **Por qué elegirnos:** cada barra es una ventana con foto y la proporción exacta de la barra del logo.
+- **A quién ayudamos (`.quien`):** se desliza con el dedo en celular; anclada en computadora. Fotos de Pexels 4:5.
+- **LLC / S-Corp / C-Corp:** pestañas en celular, tabla en computadora.
+- **`.rapida`:** barra inferior de WhatsApp y llamada, solo en celular; se esconde en la portada y al llegar al cierre.
+- **Títulos:** se revelan por palabra una sola vez. Cortinas de foto con puntos en px para conservar la inclinación.

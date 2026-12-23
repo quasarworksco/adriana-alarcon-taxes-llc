@@ -18,6 +18,7 @@ const logoH = `<svg class="logo" viewBox="0 0 960 224" aria-hidden="true"><g>${m
 
 const ic = {
   wa: `<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23s8.23 3.69 8.23 8.23-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg>`,
+  tel: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h4l1.6 4.6-2.3 1.7a13 13 0 0 0 5.9 5.9l1.7-2.3 4.6 1.6v4c0 .8-.7 1.5-1.5 1.5C10.700 20.500 3.500 13.300 3.500 5c0-.8.7-1.500 1.500-1.500Z"/></svg>`,
   fl: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>`,
 };
 
@@ -37,7 +38,7 @@ const paginas = (L) => {
   const U = t({ inicio: "/", servicios: "/servicios/", nosotros: "/nosotros/", contacto: "/contacto/", entrega: "/entrega/" }, { inicio: "/en/", servicios: "/en/services/", nosotros: "/en/about/", contacto: "/en/contact/", entrega: "/en/entrega/" });
   const wa = (m) => `https://wa.me/${C.wa}?text=${encodeURIComponent(m)}`;
   const waHola = wa(t("Hola, Adriana. Quiero información sobre mis impuestos.", "Hi Adriana, I'd like some information about my taxes."));
-  const DIM = { austin: [1800, 1000, 1125], lago: [1800, 900, 1440], capitolio: [1200, 700, 1500], consulta: [1800, 900, 1200], personales: [1200, 700, 800], corporativos: [1200, 700, 1800], itin: [1200, 700, 801], empresas: [1200, 700, 801], irs: [1200, 700, 800], planificacion: [1200, 700, 800], escucha: [1200, 700, 800], independiente: [1200, 700, 800] };
+  const DIM = { austin: [1800, 1000, 1125], lago: [1800, 900, 1440], capitolio: [1200, 700, 1500], consulta: [1800, 900, 1200], personales: [1200, 700, 800], corporativos: [1200, 700, 1800], itin: [1200, 700, 801], empresas: [1200, 700, 801], irs: [1200, 700, 800], planificacion: [1200, 700, 800], escucha: [1200, 700, 800], independiente: [1200, 700, 800], ...Object.fromEntries(["familia", "obra", "limpieza", "cafe", "entregas", "hogar", "acuerdo", "papeles", "duenos"].map((k) => [k, [1100, 640, 1375]])) };
   const img = (n, alt, sizes, extra = "") => { const [a, b, h] = DIM[n]; return `<img src="/assets/img/${n}-${b}.webp" srcset="/assets/img/${n}-${b}.webp ${b}w, /assets/img/${n}-${a}.webp ${a}w" sizes="${sizes}" width="${a}" height="${h}" alt="${alt}" ${extra || 'loading="lazy" decoding="async"'}>`; };
   const btnWa = (txt, cls = "") => `<a class="btn ${cls}" href="${waHola}" target="_blank" rel="noopener">${ic.wa}<span>${txt}</span></a>`;
   const fmt = (d) => new Intl.DateTimeFormat(t("es-US", "en-US"), { day: "numeric", month: "long", timeZone: "UTC" }).format(d);
@@ -63,10 +64,10 @@ const paginas = (L) => {
       l: t(["Cálculo de pagos estimados", "Salario y retiros del dueño", "Proyección de impuestos antes de cerrar el año"], ["Estimated payment calculations", "Owner's salary and draws", "Tax projection before year-end"]), alt: t("Dos personas señalan gráficos en un reporte", "Two people pointing at charts in a report") },
   ];
   const POR = [
-    [t("Maximizas tus créditos y deducciones", "You get the most from credits and deductions"), t("Revisamos tu caso completo para incluir todo lo que la ley te permite.", "We go through your whole case to include everything the law allows.")],
-    [t("Evitas multas e intereses del IRS", "You avoid IRS penalties and interest"), t("Presentamos a tiempo y te avisamos antes de cada fecha.", "We file on time and remind you ahead of each date.")],
-    [t("Mantienes tu historial fiscal en buen estado", "You keep your tax record in good standing"), t("Un historial limpio ayuda cuando pides un crédito, una hipoteca o un trámite.", "A clean record helps when you apply for a loan, a mortgage or other paperwork.")],
-    [t("Planificas mejor tu economía y el crecimiento del negocio", "You plan your finances and business growth better"), t("Con números claros decides cuándo ahorrar, invertir o contratar.", "With clear numbers you decide when to save, invest or hire.")],
+    [t("Maximizas tus créditos y deducciones", "You get the most from credits and deductions"), t("Revisamos tu caso completo para incluir todo lo que la ley te permite.", "We go through your whole case to include everything the law allows."), "hogar"],
+    [t("Evitas multas e intereses del IRS", "You avoid IRS penalties and interest"), t("Presentamos a tiempo y te avisamos antes de cada fecha.", "We file on time and remind you ahead of each date."), "papeles"],
+    [t("Mantienes tu historial fiscal en buen estado", "You keep your tax record in good standing"), t("Un historial limpio ayuda cuando pides un crédito, una hipoteca o un trámite.", "A clean record helps when you apply for a loan, a mortgage or other paperwork."), "escucha"],
+    [t("Planificas mejor tu economía y el crecimiento del negocio", "You plan your finances and business growth better"), t("Con números claros decides cuándo ahorrar, invertir o contratar.", "With clear numbers you decide when to save, invest or hire."), "duenos"],
   ];
   const fechas = globalThis.Fechas.proximas(5);
   const prox = fechas[0];
@@ -81,31 +82,44 @@ const paginas = (L) => {
     [t("Suele convenir si", "Often a good fit if"), t("Empiezas y quieres algo simple", "You're starting out and want something simple"), t("Ya tienes ganancias estables", "You already have steady profits"), t("Buscas inversionistas o reinvertir la ganancia", "You want investors or plan to reinvest profits")],
   ];
 
+  const QUIEN = [
+    ["familia", t("Familias", "Families"), t("W-2, hijos y créditos", "W-2s, children and credits"), t("Familia con tres hijos en un parque", "Family with three children in a park")],
+    ["obra", t("Contratistas", "Contractors"), t("Ingresos 1099 y gastos del trabajo", "1099 income and work expenses"), t("Trabajador de construcción con chaleco y casco en la mano", "Construction worker in a vest holding a hard hat")],
+    ["limpieza", t("Empresas de limpieza", "Cleaning companies"), t("LLC, equipo y pagos estimados", "LLC, crew and estimated payments"), t("Equipo de limpieza con aspiradora en una sala", "Cleaning crew with a vacuum in a living room")],
+    ["cafe", t("Cafés y tiendas", "Cafés and shops"), t("Ventas, nómina y deducciones", "Sales, payroll and deductions"), t("Dueña de un café sonríe en la puerta de su local", "Café owner smiling at her shop door")],
+    ["entregas", t("Transporte y entregas", "Transport and delivery"), t("Millas, combustible y vehículo", "Mileage, fuel and vehicle"), t("Repartidor descarga cajas de una furgoneta", "Delivery worker unloading boxes from a van")],
+  ];
+
   const inicio = `
-<section class="hero">
+<section class="hero"><div class="hero__esc">
   <div class="hero__txt">
     <h1><span class="ln"><span>${t("Impuestos claros", "Clear taxes")}</span></span> <span class="ln"><span>${t("para tu familia", "for your family")}</span></span> <span class="ln"><span>${t("y tu negocio", "and your business")}</span></span> <span class="ln"><span>${t("en Austin", "in Austin")}</span></span></h1>
     <p data-h>${t("Taxes personales y corporativos, ITIN, apertura de empresas y convenios con el IRS, con atención personalizada y confidencial.", "Personal and business taxes, ITIN, company setup and IRS agreements, with personal and confidential service.")}</p>
-    <div class="acciones" data-h>${btnWa(t("Escribir por WhatsApp", "Message on WhatsApp"))}<a class="enlace" href="${U.servicios}">${t("Ver servicios", "See services")}</a></div>
+    <div class="acciones" data-h>${btnWa(t("Escribir por WhatsApp", "Message on WhatsApp"))}<a class="enlace" href="#servicios">${t("Ver servicios", "See services")}</a></div>
   </div>
-  <div class="ventana">
-    <div class="barra barra--1">${img("austin", t("Centro de Austin, Texas, al anochecer sobre el río Colorado", "Downtown Austin, Texas, at dusk over the Colorado River"), "(max-width:900px) 130vw, 1100px", 'fetchpriority="high"')}</div>
-    <div class="barra barra--2">${img("austin", "", "(max-width:900px) 130vw, 1100px", "aria-hidden=\"true\"")}</div>
+    <div class="barra barra--1">${img("austin", t("Centro de Austin, Texas, al anochecer sobre el río Colorado", "Downtown Austin, Texas, at dusk over the Colorado River"), "(max-width:900px) 200vw, 100vw", 'fetchpriority="high"')}</div>
+    <div class="barra barra--2">${img("austin", "", "(max-width:900px) 200vw, 100vw", "aria-hidden=\"true\"")}</div>
+    <div class="velo"></div>
+    <h2 class="hero__frase">${t("Todo lo que el IRS te pide, resuelto en un solo lugar.", "Everything the IRS asks of you, handled in one place.")}</h2>
     <a class="punto" href="#fechas"><b data-dias>${prox.dias}</b><span data-dias-txt data-s="${t("día para el", "day until")}" data-p="${t("días para el", "days until")}">${prox.dias === 1 ? t("día para el", "day until") : t("días para el", "days until")}</span><time data-dias-fecha>${fmt(prox.fecha)}</time><small>${t("Próxima fecha de impuestos", "Next tax date")}</small></a>
-  </div>
-</section>
+</div></section>
 
 <section class="serv" id="servicios">
-  <div class="cab"><h2>${t("Todo lo que el IRS te pide, resuelto en un solo lugar.", "Everything the IRS asks of you, handled in one place.")}</h2></div>
   <div class="serv__cols">
     <div class="serv__marco" aria-hidden="true">${S.map((s, i) => img(s.img, "", "(max-width:900px) 1px, 38vw", `loading="lazy" decoding="async"${i ? "" : ' class="on"'}`)).join("")}</div>
-    <ul class="serv__lista">${S.map((s, i) => `<li><a href="${U.servicios}#${s.id}"${i ? "" : ' class="on"'}><h3>${s.n}</h3><p>${s.c}</p>${ic.fl}</a></li>`).join("")}</ul>
+    <ul class="serv__lista">${S.map((s, i) => `<li><a href="${U.servicios}#${s.id}"${i ? "" : ' class="on"'}><div class="serv__img">${img(s.id === "irs" ? "acuerdo" : s.img, "", "(max-width:900px) 100vw, 1px")}</div><div class="serv__t"><h3>${s.n}</h3><p>${s.c}</p>${ic.fl}</div></a></li>`).join("")}</ul>
   </div>
 </section>
 
 <section class="por" id="${t("por-que", "why-us")}">
   <div class="cab cab--claro"><h2>${t("Por qué hacer tus taxes con nosotros", "Why do your taxes with us")}</h2></div>
-  <ol class="por__barras">${POR.map(([a, b]) => `<li><i aria-hidden="true"></i><h3>${a}</h3><p>${b}</p></li>`).join("")}</ol>
+  <ol class="por__barras">${POR.map(([a, b, f]) => `<li><div class="por__v" aria-hidden="true"><i>${img(f, "", "(max-width:900px) 60vw, 30vw")}</i></div><div class="por__t"><h3>${a}</h3><p>${b}</p></div></li>`).join("")}</ol>
+</section>
+
+<section class="quien">
+  <div class="cab"><h2>${t("Hacemos los taxes de gente que trabaja como tú", "We do taxes for people who work like you")}</h2></div>
+  <ul class="quien__fila" tabindex="0" aria-label="${t("A quién ayudamos", "Who we help")}">${QUIEN.map(([f, a, b, alt]) => `<li><div class="quien__foto">${img(f, alt, "(max-width:900px) 78vw, 32vw")}</div><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul>
+  <div class="quien__av" aria-hidden="true"><i></i></div>
 </section>
 
 <section class="trato">
@@ -121,7 +135,8 @@ const paginas = (L) => {
 
 <section class="comp">
   <div class="cab"><h2>${t("LLC, S-Corp o C-Corp: en qué se diferencian", "LLC, S-Corp or C-Corp: how they differ")}</h2><p>${t("Una guía rápida. La mejor opción depende de tus números, y eso lo vemos contigo.", "A quick guide. The best option depends on your numbers, and we go over that with you.")}</p></div>
-  <table><thead><tr><td></td><th scope="col">LLC</th><th scope="col">S-Corp</th><th scope="col">C-Corp</th></tr></thead><tbody>${tabla.map((r) => `<tr><th scope="row">${r[0]}</th><td data-c="LLC">${r[1]}</td><td data-c="S-Corp">${r[2]}</td><td data-c="C-Corp">${r[3]}</td></tr>`).join("")}</tbody></table>
+  <div class="pest" hidden role="group" aria-label="${t("Elige una estructura", "Choose a structure")}">${["LLC", "S-Corp", "C-Corp"].map((x, i) => `<button type="button" aria-pressed="${!i}">${x}</button>`).join("")}<i aria-hidden="true"></i></div>
+  <table data-sel="0"><thead><tr><td></td><th scope="col">LLC</th><th scope="col">S-Corp</th><th scope="col">C-Corp</th></tr></thead><tbody>${tabla.map((r) => `<tr><th scope="row">${r[0]}</th><td data-c="LLC">${r[1]}</td><td data-c="S-Corp">${r[2]}</td><td data-c="C-Corp">${r[3]}</td></tr>`).join("")}</tbody></table>
   <a class="enlace" href="${wa(t("Hola, Adriana. Quiero saber qué estructura le conviene a mi negocio.", "Hi Adriana, I'd like to know which structure fits my business."))}" target="_blank" rel="noopener">${t("Preguntar cuál me conviene", "Ask which one fits me")}</a>
 </section>
 
@@ -145,7 +160,7 @@ ${cierre}`;
     [t("Presentamos y seguimos contigo", "We file and stay with you"), t("Si llega una carta o cambia tu situación, ya conocemos tu historia.", "If a letter arrives or your situation changes, we already know your history.")],
   ];
   const nosotros = `${phero(t("Un trato cercano para un tema que pone nervioso", "A personal approach to a stressful subject"), t("Adriana Alarcon Taxes ayuda a personas y negocios de Austin a cumplir con el IRS sin sorpresas, y a usar mejor lo que ganan.", "Adriana Alarcon Taxes helps people and businesses in Austin stay right with the IRS, without surprises, and make better use of what they earn."), "independiente", t("Trabajadora independiente toma notas frente a su laptop", "Self-employed worker taking notes at her laptop"))}
-<section class="razones"><h2>${t("Lo que ganas con nuestro servicio", "What you gain with our service")}</h2><ul>${POR.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul></section>
+<section class="razones razones--foto"><div><h2>${t("Lo que ganas con nuestro servicio", "What you gain with our service")}</h2><div class="razones__foto" data-corte>${img("familia", t("Familia con tres hijos en un parque", "Family with three children in a park"), "(max-width:900px) 100vw, 36vw")}</div></div><ul>${POR.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul></section>
 <section class="trato"><div class="trato__foto corte" data-corte>${img("consulta", t("Asesora conversa con una clienta en su oficina", "Advisor talking with a client in her office"), "(max-width:900px) 100vw, 58vw", 'loading="lazy" decoding="async" data-par')}</div><div class="trato__txt"><h2>${t("Atención profesional y personalizada", "Professional, personal service")}</h2><p>${t("No eres un número de expediente. Tomamos el tiempo de entender tu trabajo, tu familia y tu negocio.", "You're not a file number. We take the time to understand your work, your family and your business.")}</p><h2>${t("Confidencialidad garantizada", "Confidentiality guaranteed")}</h2><p>${t("Lo que compartes con nosotros se queda con nosotros y se usa solo para tu trámite.", "What you share with us stays with us and is used only for your case.")}</p></div></section>
 <section class="pasos"><h2>${t("Así trabajamos", "How we work")}</h2><ol>${pasos.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ol></section>
 ${cierre}`;
@@ -182,7 +197,7 @@ ${cierre}`;
   // Página de entrega (noindex, fuera del menú y del sitemap). El kit se genera con src/kit.mjs
   const E = "/assets/entrega/", hay = existsSync(join(root, "assets/entrega/qr.svg"));
   const dgp = "https://wa.me/12398231738?text=" + encodeURIComponent(t("Hola, DGP. Escribo por el sitio web de Adriana Alarcon Taxes.", "Hi DGP, I'm writing about the Adriana Alarcon Taxes website."));
-  const PRECIO = "$145";
+  const PRECIO = "$145", MES = "$25";
   const activar = "https://wa.me/12398231738?text=" + encodeURIComponent(t(`Hola, DGP. Quiero activar el sitio web de Adriana Alarcon Taxes (${PRECIO}). ¿Me envían la factura?`, `Hi DGP, I want to activate the Adriana Alarcon Taxes website (${PRECIO}). Could you send me the invoice?`));
   const pieza = (f, n, d, w, h) => `<li class="pieza"><img src="${E}${f}.webp" width="${w}" height="${h}" alt="${n}" loading="lazy" decoding="async"><div><h3>${n}</h3><p>${d}</p><div class="acciones"><a class="btn btn--chico" href="${E}${f}.pdf" download aria-label="${t("Descargar PDF", "Download PDF")}: ${n}"><span>${t("Descargar PDF", "Download PDF")}</span></a><a class="enlace" href="${E}${f}.png" download aria-label="${t("Descargar imagen PNG", "Download PNG image")}: ${n}">${t("Descargar PNG", "Download PNG")}</a></div></div></li>`;
   const lista = (x) => `<ul>${x.map((i) => `<li${i[2] ? ` ${i[2]}` : ""}><h3>${i[0]}</h3><p>${i[1]}</p></li>`).join("")}</ul>`;
@@ -192,7 +207,7 @@ ${cierre}`;
   <div class="ent__txt"><h1>${t("El demo de tu sitio web está listo", "Your website demo is ready")}</h1><p data-h>${t("Adriana, esta es una vista previa de la página de Adriana Alarcon Taxes LLC. Recórrela con calma y, cuando quieras que sea tuya, la activamos.", "Adriana, this is a preview of the Adriana Alarcon Taxes LLC website. Take your time looking around and, when you want to make it yours, we'll activate it.")}</p><div class="acciones" data-h><a class="btn" href="${SITE}${t("", "/en/")}" target="_blank" rel="noopener"><span>${t("Ver el demo", "View the demo")}</span>${ic.fl}</a>${copiar}</div></div>
   <div class="ent__vista"><img class="pc" src="${E}sitio-pc-${L}.webp" width="1300" height="813" alt="${t("El sitio en una computadora", "The site on a computer")}"><img class="cel" src="${E}sitio-cel-${L}.webp" width="480" height="1039" alt="${t("El sitio en un celular", "The site on a phone")}"></div>
 </section>
-<section class="activar" id="${t("activar", "activate")}"><div class="activar__precio"><b>${PRECIO}</b><span>${t("para activar tu sitio", "to activate your site")}</span></div><div><h2>${t("Por ahora es un demo. Actívalo cuando puedas.", "For now it's a demo. Activate it when you can.")}</h2><p>${t("Todavía no tienes que pagar nada. El sitio cuesta " + PRECIO + " y pasa a ser tuyo cuando decidas activarlo.", "You don't have to pay anything yet. The site costs " + PRECIO + " and becomes yours when you decide to activate it.")}</p><ol><li>${t("Revisa el demo y anota lo que quieras cambiar.", "Look over the demo and note anything you'd like to change.")}</li><li>${t("Escríbenos por WhatsApp cuando quieras activarlo.", "Message us on WhatsApp when you want to activate it.")}</li><li>${t("Te enviamos la factura por WhatsApp y, con tu pago, activamos el sitio.", "We send your invoice on WhatsApp and, once you pay, we activate the site.")}</li></ol><a class="btn" href="${activar}" target="_blank" rel="noopener">${ic.wa}<span>${t("Quiero activar mi sitio", "I want to activate my site")}</span></a></div></section>
+<section class="activar" id="${t("activar", "activate")}"><div class="activar__precio"><b>${PRECIO}</b><span>${t("para activar tu sitio", "to activate your site")}</span></div><div><h2>${t("Por ahora es un demo. Actívalo cuando puedas.", "For now it's a demo. Activate it when you can.")}</h2><p>${t("Todavía no tienes que pagar nada. El sitio cuesta " + PRECIO + " y pasa a ser tuyo cuando decidas activarlo.", "You don't have to pay anything yet. The site costs " + PRECIO + " and becomes yours when you decide to activate it.")}</p><dl><div><dt>${t("Hoy", "Today")}</dt><dd>$0</dd></div><div><dt>${t("Al activar, con el primer mes de hosting incluido", "On activation, first month of hosting included")}</dt><dd>${PRECIO}</dd></div><div><dt>${t("Desde el segundo mes, por mantenimiento y hosting", "From the second month, for maintenance and hosting")}</dt><dd>${MES}<small>${t("al mes", "a month")}</small></dd></div></dl><ol><li>${t("Revisa el demo y anota lo que quieras cambiar.", "Look over the demo and note anything you'd like to change.")}</li><li>${t("Escríbenos por WhatsApp cuando quieras activarlo.", "Message us on WhatsApp when you want to activate it.")}</li><li>${t("Te enviamos la factura por WhatsApp y, con tu pago, activamos el sitio.", "We send your invoice on WhatsApp and, once you pay, we activate the site.")}</li></ol><a class="btn" href="${activar}" target="_blank" rel="noopener">${ic.wa}<span>${t("Quiero activar mi sitio", "I want to activate my site")}</span></a></div></section>
 <section class="razones"><h2>${t("Lo que incluye tu sitio", "What your site includes")}</h2>${lista([
     [t("Cuatro páginas en español e inglés", "Four pages in Spanish and English"), t("Inicio, Servicios, Por qué elegirnos y Contacto, con un botón para cambiar de idioma.", "Home, Services, Why us and Contact, with a button to switch languages.")],
     [t("Tus seis servicios explicados", "Your six services explained"), S.map((s) => s.n).join(", ") + "."],
@@ -262,7 +277,7 @@ ${url ? `<meta name="description" content="${desc}">
 <link rel="apple-touch-icon" href="/assets/logo/icono-180.png">
 <link rel="preload" href="/assets/fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mov");setTimeout(function(){window.__ok||document.documentElement.classList.remove("mov")},3000)}</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mov");innerHeight>=560&&document.documentElement.classList.add("cine");setTimeout(function(){window.__ok||document.documentElement.classList.remove("mov","cine")},3000)}</script>
 <link rel="stylesheet" href="${ver("assets/css/estilos.css")}">
 </head>
 <body class="p-${id}">
@@ -288,6 +303,7 @@ ${cuerpo}
   </div>
   <div class="pie__fin"><p>© ${new Date().getFullYear()} ${C.nombre}</p><p>${t("La información de este sitio es general y no reemplaza una asesoría sobre tu caso.", "The information on this site is general and does not replace advice about your case.")}</p><p>${t("Diseñado por", "Designed by")} <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener">DGP Global Group</a></p></div>
 </footer>
+<div class="rapida"><a href="tel:${C.telUrl}">${ic.tel}<span>${t("Llamar", "Call")}</span></a><a class="rapida__wa" href="${waHola}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp</span></a></div>
 <a class="flota" href="${waHola}" target="_blank" rel="noopener" aria-label="${t("Escribir por WhatsApp", "Message on WhatsApp")}">${ic.wa}</a>
 ${["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/vendor/lenis.min.js", "assets/js/fechas.js", "assets/js/main.js"].map((f) => `<script src="${ver(f)}" defer></script>`).join("\n")}
 <script type="application/json" id="textos-fechas">${JSON.stringify(Object.fromEntries(Object.entries(FECHA).map(([k, v]) => [k, L === "es" ? [v[0], v[2]] : [v[1], v[3]]])))}</script>
