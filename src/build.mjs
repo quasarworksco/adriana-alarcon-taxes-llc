@@ -239,7 +239,7 @@ ${cierre}`;
     ["nosotros", nosotros, t("Por qué elegirnos | Adriana Alarcon Taxes, Austin", "Why choose us | Adriana Alarcon Taxes, Austin"), t("Atención profesional y personalizada, confidencialidad garantizada y un plan claro para cumplir con el IRS en Austin, Texas.", "Professional, personal service, guaranteed confidentiality and a clear plan to stay right with the IRS in Austin, Texas.")],
     ["contacto", contacto, t("Contacto | Adriana Alarcon Taxes, Austin, TX", "Contact | Adriana Alarcon Taxes, Austin, TX"), t(`Escribe por WhatsApp o llama al ${C.tel}. Impuestos personales y de empresas en Austin, Texas.`, `Message us on WhatsApp or call ${C.tel}. Personal and business taxes in Austin, Texas.`)],
   ];
-  P.push(["entrega", entrega, t("Demo de tu sitio web | Adriana Alarcon Taxes", "Your website demo | Adriana Alarcon Taxes"), ""]);
+  P.push(["entrega", entrega, t("Demo de tu sitio web | Adriana Alarcon Taxes", "Your website demo | Adriana Alarcon Taxes"), t("Vista previa del sitio web de Adriana Alarcon Taxes LLC. Recórrela y actívala cuando quieras.", "Preview of the Adriana Alarcon Taxes LLC website. Look around and activate it whenever you like.")]);
   if (L === "es") P.push(["404", e404, "Página no encontrada | Adriana Alarcon Taxes", ""]);
 
   const NAV = [["servicios", t("Servicios", "Services")], ["nosotros", t("Por qué elegirnos", "Why us")], ["contacto", t("Contacto", "Contact")]];
@@ -249,6 +249,26 @@ ${cierre}`;
 
   return P.map(([id, cuerpo, titulo, desc]) => {
     const url = id === "404" || id === "entrega" ? null : SITE + U[id], es = L === "es" ? url : url && SITE + OTRO[id], en = L === "en" ? url : url && SITE + OTRO[id];
+    // Vista previa al compartir (WhatsApp, Facebook, Instagram, LinkedIn y X)
+    const foto = SITE + ver("assets/og.jpg"), altFoto = t("Adriana Alarcon Taxes LLC, impuestos en Austin, Texas", "Adriana Alarcon Taxes LLC, taxes in Austin, Texas");
+    const social = `<meta property="og:type" content="website">
+<meta property="og:site_name" content="${C.nombre}">
+<meta property="og:title" content="${titulo}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE + (U[id] || "/")}">
+<meta property="og:locale" content="${t("es_US", "en_US")}">
+<meta property="og:locale:alternate" content="${t("en_US", "es_US")}">
+<meta property="og:image" content="${foto}">
+<meta property="og:image:secure_url" content="${foto}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${altFoto}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${titulo}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${foto}">
+<meta name="twitter:image:alt" content="${altFoto}">`;
     const html = `<!doctype html>
 <!-- Generado por src/build.mjs. Edita ese archivo, no este. -->
 <html lang="${L}">
@@ -261,16 +281,8 @@ ${url ? `<meta name="description" content="${desc}">
 <link rel="alternate" hreflang="es" href="${es}">
 <link rel="alternate" hreflang="en" href="${en}">
 <link rel="alternate" hreflang="x-default" href="${es}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${C.nombre}">
-<meta property="og:title" content="${titulo}">
-<meta property="og:description" content="${desc}">
-<meta property="og:url" content="${url}">
-<meta property="og:locale" content="${t("es_US", "en_US")}">
-<meta property="og:image" content="${SITE}/assets/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>` : '<meta name="robots" content="noindex">'}
+${social}
+<script type="application/ld+json">${JSON.stringify(ld)}</script>` : `<meta name="robots" content="noindex">${id === "entrega" ? `\n<meta name="description" content="${desc}">\n${social}` : ""}`}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/logo/favicon-48.png" sizes="48x48">
