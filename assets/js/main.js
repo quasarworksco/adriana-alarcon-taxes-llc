@@ -71,6 +71,17 @@
     });
   }
 
+  /* Entrega: copiar enlace y candado (solo si de verdad se abrió con https) */
+  $$("[data-copiar]").forEach((b) => {
+    const s = $("span", b), antes = s.textContent; let t;
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copiar); }
+      catch { const i = document.createElement("textarea"); i.value = b.dataset.copiar; document.body.append(i); i.select(); document.execCommand("copy"); i.remove(); b.focus(); }
+      s.textContent = b.dataset.ok; clearTimeout(t); t = setTimeout(() => (s.textContent = antes), 2200);
+    });
+  });
+  if (location.protocol === "https:") $("[data-https]")?.removeAttribute("hidden");
+
   if (!mov) return;
 
   /* Portada: las barras crecen y Austin aparece dentro */

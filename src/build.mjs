@@ -1,6 +1,6 @@
 // Genera el sitio en español (raíz) e inglés (/en/).   node src/build.mjs
 // Los textos van juntos: t("español", "english"). No edites los index.html a mano.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -34,7 +34,7 @@ const FECHA = {
 
 const paginas = (L) => {
   const t = (es, en) => (L === "es" ? es : en);
-  const U = t({ inicio: "/", servicios: "/servicios/", nosotros: "/nosotros/", contacto: "/contacto/" }, { inicio: "/en/", servicios: "/en/services/", nosotros: "/en/about/", contacto: "/en/contact/" });
+  const U = t({ inicio: "/", servicios: "/servicios/", nosotros: "/nosotros/", contacto: "/contacto/", entrega: "/entrega/" }, { inicio: "/en/", servicios: "/en/services/", nosotros: "/en/about/", contacto: "/en/contact/", entrega: "/en/entrega/" });
   const wa = (m) => `https://wa.me/${C.wa}?text=${encodeURIComponent(m)}`;
   const waHola = wa(t("Hola, Adriana. Quiero información sobre mis impuestos.", "Hi Adriana, I'd like some information about my taxes."));
   const DIM = { austin: [1800, 1000, 1125], lago: [1800, 900, 1440], capitolio: [1200, 700, 1500], consulta: [1800, 900, 1200], personales: [1200, 700, 800], corporativos: [1200, 700, 1800], itin: [1200, 700, 801], empresas: [1200, 700, 801], irs: [1200, 700, 800], planificacion: [1200, 700, 800], escucha: [1200, 700, 800], independiente: [1200, 700, 800] };
@@ -179,21 +179,58 @@ ${cierre}`;
 
   const e404 = `<section class="nada"><h1>${t("Esta página no existe", "This page doesn't exist")}</h1><p>${t("Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos.", "The link may have changed. Go back home or write to us.")}</p><div class="acciones"><a class="btn" href="${U.inicio}"><span>${t("Ir al inicio", "Go home")}</span></a><a class="enlace" href="${U.contacto}">${t("Contacto", "Contact")}</a></div></section>`;
 
+  // Página de entrega (noindex, fuera del menú y del sitemap). El kit se genera con src/kit.mjs
+  const E = "/assets/entrega/", hay = existsSync(join(root, "assets/entrega/qr.svg"));
+  const dgp = "https://wa.me/12398231738?text=" + encodeURIComponent(t("Hola, DGP. Escribo por el sitio web de Adriana Alarcon Taxes.", "Hi DGP, I'm writing about the Adriana Alarcon Taxes website."));
+  const pieza = (f, n, d, w, h) => `<li class="pieza"><img src="${E}${f}.webp" width="${w}" height="${h}" alt="${n}" loading="lazy" decoding="async"><div><h3>${n}</h3><p>${d}</p><div class="acciones"><a class="btn btn--chico" href="${E}${f}.pdf" download aria-label="${t("Descargar PDF", "Download PDF")}: ${n}"><span>${t("Descargar PDF", "Download PDF")}</span></a><a class="enlace" href="${E}${f}.png" download aria-label="${t("Descargar imagen PNG", "Download PNG image")}: ${n}">${t("Descargar PNG", "Download PNG")}</a></div></div></li>`;
+  const lista = (x) => `<ul>${x.map((i) => `<li${i[2] ? ` ${i[2]}` : ""}><h3>${i[0]}</h3><p>${i[1]}</p></li>`).join("")}</ul>`;
+  const copiar = `<button class="enlace copiar" type="button" data-copiar="${SITE}" data-ok="${t("Enlace copiado", "Link copied")}"><span aria-live="polite">${t("Copiar enlace", "Copy link")}</span></button>`;
+  const entrega = !hay ? "" : `
+<section class="ent">
+  <div class="ent__txt"><h1>${t("Tu sitio web está listo", "Your website is ready")}</h1><p data-h>${t("Adriana, esta es la página de Adriana Alarcon Taxes LLC. Aquí tienes todo lo que incluye y el material para darla a conocer.", "Adriana, this is the Adriana Alarcon Taxes LLC website. Here's everything it includes and the material to share it.")}</p><div class="acciones" data-h><a class="btn" href="${SITE}${t("", "/en/")}" target="_blank" rel="noopener"><span>${t("Abrir mi sitio", "Open my site")}</span>${ic.fl}</a>${copiar}</div></div>
+  <div class="ent__vista"><img class="pc" src="${E}sitio-pc-${L}.webp" width="1300" height="813" alt="${t("El sitio en una computadora", "The site on a computer")}"><img class="cel" src="${E}sitio-cel-${L}.webp" width="480" height="1039" alt="${t("El sitio en un celular", "The site on a phone")}"></div>
+</section>
+<section class="razones"><h2>${t("Lo que te entregamos", "What we're delivering")}</h2>${lista([
+    [t("Cuatro páginas en español e inglés", "Four pages in Spanish and English"), t("Inicio, Servicios, Por qué elegirnos y Contacto, con un botón para cambiar de idioma.", "Home, Services, Why us and Contact, with a button to switch languages.")],
+    [t("Tus seis servicios explicados", "Your six services explained"), S.map((s) => s.n).join(", ") + "."],
+    [t("WhatsApp a un toque", "WhatsApp in one tap"), t("Botones en todo el sitio y un formulario que deja el mensaje escrito y lo abre en tu WhatsApp.", "Buttons across the site and a form that writes the message and opens it in your WhatsApp.")],
+    [t("Fechas de impuestos que se actualizan solas", "Tax dates that update themselves"), t("La cuenta regresiva y la lista de próximas fechas avanzan cada día sin que hagas nada.", "The countdown and the list of upcoming dates move forward every day on their own.")],
+    [t("Tu logo en alta calidad", "Your logo in high quality"), t("Lo redibujamos en vector para que se vea nítido en cualquier tamaño.", "We redrew it as a vector so it looks sharp at any size.") + ` <a href="/assets/logo/logo.svg" download>${t("Descargar logo", "Download logo")}</a>`],
+  ])}</section>
+<section class="listo"><h2>${t("Ya queda funcionando", "Already working")}</h2>${lista([
+    [t("Conexión segura", "Secure connection"), t("El candado (https) protege a quien visita tu sitio.", "The padlock (https) protects everyone who visits your site."), "data-https hidden"],
+    [t("Adaptado al celular", "Built for phones"), t("Se lee y se usa bien en teléfono, tableta y computadora.", "Easy to read and use on phones, tablets and computers.")],
+    [t("Preparado para Google", "Ready for Google"), t("Título y descripción en cada página, mapa del sitio y datos del negocio.", "A title and description on every page, a sitemap and your business details.")],
+    [t("Vista previa al compartir", "Preview when shared"), t("Al enviar el enlace por WhatsApp o redes aparece una imagen con tu marca.", "Sending the link on WhatsApp or social media shows an image with your brand.")],
+    [t("Ícono en el navegador", "Browser icon"), t("Tu logo identifica la pestaña y el acceso directo en el celular.", "Your logo marks the browser tab and the phone shortcut.")],
+  ])}</section>
+<section class="codigo"><div class="codigo__qr"><img src="${E}qr.svg" width="400" height="400" alt="${t("Código QR que abre adrianaalarcon.dgp-link.com", "QR code that opens adrianaalarcon.dgp-link.com")}"></div><div><h2>${t("Tu código QR", "Your QR code")}</h2><p>${t("Ponlo en tu oficina, en tus tarjetas o en un mensaje. Quien lo escanea llega directo a tu sitio.", "Put it in your office, on your cards or in a message. Anyone who scans it goes straight to your site.")}</p><div class="acciones"><a class="btn btn--blanco" href="${E}qr-adriana-alarcon-taxes.png" download><span>${t("Descargar QR", "Download QR")}</span></a>${copiar.replace("enlace copiar", "enlace enlace--claro copiar")}</div></div></section>
+<section class="kit"><div class="cab"><h2>${t("Kit de marca para imprimir y compartir", "Brand kit to print and share")}</h2><p>${t("El PDF es para la imprenta: tiene el tamaño exacto y sangrado de 0.125 pulgadas. El PNG es para WhatsApp y redes.", "The PDF is for the print shop: exact size with a 0.125-inch bleed. The PNG is for WhatsApp and social media.")}</p></div>
+<ul class="kit__tarjetas">${pieza(t("tarjeta-frente", "card-front"), t("Tarjeta, frente", "Business card, front"), "3.5 × 2 in", 900, 514)}${pieza(t("tarjeta-reverso", "card-back"), t("Tarjeta, reverso", "Business card, back"), "3.5 × 2 in", 900, 514)}</ul>
+<ul class="kit__flyers">${pieza(t("flyer-1-servicios", "flyer-1-services"), t("Flyer de servicios", "Services flyer"), t("Presenta el negocio y los seis servicios.", "Introduces the business and all six services."), 760, 984)}${pieza(t("flyer-2-convenios-irs", "flyer-2-irs-agreements"), t("Flyer de convenios con el IRS", "IRS agreements flyer"), t("Para quien recibió una carta o debe impuestos.", "For anyone who got a letter or owes taxes."), 760, 984)}${pieza(t("flyer-3-contacto", "flyer-3-contact"), t("Flyer de contacto", "Contact flyer"), t("Con el QR grande, para la oficina o un mostrador.", "With a large QR, for the office or a counter."), 760, 984)}</ul></section>
+<section class="razones razones--fin"><h2>${t("Qué hacer ahora", "What to do next")}</h2>${lista([
+    [t("Comparte el enlace", "Share the link"), t("Ponlo en la bio de Instagram, en tus redes y en tu estado de WhatsApp.", "Add it to your Instagram bio, your social media and your WhatsApp status.")],
+    [t("Agrégalo a tu perfil de Google Business", "Add it to your Google Business profile"), t("Así te encuentran quienes buscan taxes en Austin.", "That's how people searching for taxes in Austin find you.")],
+    [t("Pide reseñas a tus clientes", "Ask your clients for reviews"), t("Hazlo al terminar cada declaración, cuando la buena experiencia está fresca.", "Ask right after each return, while the good experience is fresh.")],
+  ])}</section>
+<section class="apoyo"><div><h2>${t("¿Cambios o dudas? Escríbenos", "Changes or questions? Write to us")}</h2><p>${t("El equipo de DGP Global Group te ayuda con tu sitio.", "The DGP Global Group team is here to help with your site.")}</p><div class="acciones"><a class="btn btn--blanco" href="${dgp}" target="_blank" rel="noopener">${ic.wa}<span>+1 (239) 823-1738</span></a><a class="enlace enlace--claro" href="mailto:info@dgpglobalgroup.com">info@dgpglobalgroup.com</a></div></div><div><h2>${t("¿Te gustó el resultado?", "Happy with the result?")}</h2><p>${t("Tu opinión ayuda a otros negocios a encontrarnos.", "Your opinion helps other businesses find us.")}</p><a class="enlace enlace--claro" href="https://g.page/r/CbcyuFX7hqvuEAI/review" target="_blank" rel="noopener">${t("Déjanos tu reseña en Google", "Leave us a Google review")}</a></div></section>`;
+
   const P = [
     ["inicio", inicio, t("Taxes, ITIN y LLC en Austin, TX | Adriana Alarcon Taxes", "Taxes, ITIN and LLC in Austin, TX | Adriana Alarcon Taxes"), t("Impuestos personales y corporativos, ITIN, LLC, S-Corp, C-Corp, convenios con el IRS y planificación fiscal en Austin, Texas. Escríbenos por WhatsApp.", "Personal and business taxes, ITIN, LLC, S-Corp, C-Corp, IRS payment agreements and tax planning in Austin, Texas. Message us on WhatsApp.")],
     ["servicios", servicios, t("Servicios de impuestos en Austin, TX | Adriana Alarcon Taxes", "Tax services in Austin, TX | Adriana Alarcon Taxes"), t("Declaraciones personales y de empresas, ITIN, apertura de LLC y corporaciones, convenios con el IRS y planificación fiscal estratégica.", "Personal and business returns, ITIN, LLC and corporation setup, IRS agreements and strategic tax planning.")],
     ["nosotros", nosotros, t("Por qué elegirnos | Adriana Alarcon Taxes, Austin", "Why choose us | Adriana Alarcon Taxes, Austin"), t("Atención profesional y personalizada, confidencialidad garantizada y un plan claro para cumplir con el IRS en Austin, Texas.", "Professional, personal service, guaranteed confidentiality and a clear plan to stay right with the IRS in Austin, Texas.")],
     ["contacto", contacto, t("Contacto | Adriana Alarcon Taxes, Austin, TX", "Contact | Adriana Alarcon Taxes, Austin, TX"), t(`Escribe por WhatsApp o llama al ${C.tel}. Impuestos personales y de empresas en Austin, Texas.`, `Message us on WhatsApp or call ${C.tel}. Personal and business taxes in Austin, Texas.`)],
   ];
+  P.push(["entrega", entrega, t("Tu sitio web está listo | Adriana Alarcon Taxes", "Your website is ready | Adriana Alarcon Taxes"), ""]);
   if (L === "es") P.push(["404", e404, "Página no encontrada | Adriana Alarcon Taxes", ""]);
 
   const NAV = [["servicios", t("Servicios", "Services")], ["nosotros", t("Por qué elegirnos", "Why us")], ["contacto", t("Contacto", "Contact")]];
-  const OTRO = t({ inicio: "/en/", servicios: "/en/services/", nosotros: "/en/about/", contacto: "/en/contact/", 404: "/en/" }, { inicio: "/", servicios: "/servicios/", nosotros: "/nosotros/", contacto: "/contacto/" });
+  const OTRO = t({ inicio: "/en/", servicios: "/en/services/", nosotros: "/en/about/", contacto: "/en/contact/", entrega: "/en/entrega/", 404: "/en/" }, { inicio: "/", servicios: "/servicios/", nosotros: "/nosotros/", contacto: "/contacto/", entrega: "/entrega/" });
   const idioma = (id) => { const a = `<b aria-current="true">${t("ES", "EN")}</b>`, b = `<a href="${OTRO[id]}" hreflang="${t("en", "es")}" lang="${t("en", "es")}" aria-label="${t("View in English", "Ver en español")}">${t("EN", "ES")}</a>`; return `<div class="idioma">${L === "es" ? a + b : b + a}</div>`; };
   const ld = { "@context": "https://schema.org", "@type": "AccountingService", "@id": SITE + "/#negocio", name: C.nombre, url: SITE + "/", logo: SITE + "/assets/logo/icono-512.png", image: SITE + "/assets/og.jpg", telephone: C.telUrl, email: C.correo, address: { "@type": "PostalAddress", addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" }, areaServed: { "@type": "City", name: "Austin" }, hasOfferCatalog: { "@type": "OfferCatalog", name: t("Servicios", "Services"), itemListElement: S.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.n, description: s.c } })) } };
 
   return P.map(([id, cuerpo, titulo, desc]) => {
-    const url = id === "404" ? null : SITE + U[id], es = L === "es" ? url : url && SITE + OTRO[id], en = L === "en" ? url : url && SITE + OTRO[id];
+    const url = id === "404" || id === "entrega" ? null : SITE + U[id], es = L === "es" ? url : url && SITE + OTRO[id], en = L === "en" ? url : url && SITE + OTRO[id];
     const html = `<!doctype html>
 <!-- Generado por src/build.mjs. Edita ese archivo, no este. -->
 <html lang="${L}">

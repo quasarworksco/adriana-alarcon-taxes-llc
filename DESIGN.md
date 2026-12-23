@@ -34,3 +34,6 @@ Real, de Austin y del trabajo con documentos y personas. Las fotos cálidas se a
 
 ## Cómo editar
 Los textos y páginas están en `src/build.mjs` (español e inglés juntos). Después de cambiar algo: `node src/build.mjs`. No edites a mano los `index.html`: se generan.
+
+## Página de entrega
+`/entrega/` y `/en/entrega/` salen de `src/build.mjs` (noindex, fuera del menú y del sitemap). El kit (PDF, PNG, QR y capturas) se genera con `src/kit.mjs`: si cambian teléfono, correo o servicios, hay que correrlo de nuevo antes de `src/build.mjs`.
