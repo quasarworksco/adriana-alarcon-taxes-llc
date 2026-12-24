@@ -310,6 +310,8 @@ button.enlace{border:0;font:600 1.0625rem/1.6 Hanken,sans-serif;background-color
 .colec{padding:var(--aire) 0}.colec__lista{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(48px,5vw,80px) clamp(24px,3vw,48px);padding:0 var(--m)}
 .colec .pieza img{border:0;box-shadow:0 1px 2px rgb(0 31 75/.12),0 26px 48px -22px rgb(0 31 75/.42)}
 @media(hover:hover){.colec .pieza img{transition:transform .35s cubic-bezier(.23,1,.32,1)}.colec .pieza:hover img{transform:translateY(-8px)}}
+.guardar{display:none}
+@media(hover:none) and (pointer:coarse){.guardar{display:inline-flex}.pieza .png{display:none}.pieza .pdf{min-height:48px;padding:0;color:var(--azul);background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/100% 1.5px no-repeat}}
 .kit{background:var(--niebla);padding:var(--aire) 0}
 .kit ul{display:grid;gap:clamp(40px,4vw,64px) clamp(24px,3vw,48px);padding:0 var(--m)}
 .kit__tarjetas{grid-template-columns:repeat(2,1fr);margin-bottom:clamp(56px,6vw,96px)}.kit__flyers{grid-template-columns:repeat(3,1fr)}

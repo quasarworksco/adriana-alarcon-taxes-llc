@@ -108,6 +108,22 @@
       s.textContent = b.dataset.ok; clearTimeout(t); t = setTimeout(() => (s.textContent = antes), 2200);
     });
   });
+  /* Entrega en celular: abre el menú del teléfono (galería, WhatsApp...). Sin esa función, el enlace descarga la imagen */
+  if (matchMedia("(hover:none) and (pointer:coarse)").matches && navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] })) $$("[data-img]").forEach((a) => {
+    const s = $("span", a), antes = s.textContent; let pide, foto, ocupado;
+    const traer = () => (pide ??= fetch(a.href).then((r) => { if (!r.ok) throw Error(r.status); return r.blob(); }).then((b) => (foto = new File([b], a.href.split("/").pop().split("?")[0], { type: "image/png" }))).catch((e) => { pide = null; throw e; }));
+    a.addEventListener("touchstart", () => traer().catch(() => {}), { passive: true });
+    a.addEventListener("click", async (e) => {
+      e.preventDefault(); if (ocupado) return; ocupado = true;
+      try {
+        if (!foto) { s.textContent = a.dataset.espera; await traer(); }
+        await navigator.share({ files: [foto] }); s.textContent = antes;
+      } catch (x) {
+        s.textContent = x.name === "NotAllowedError" ? a.dataset.otra : antes;
+        if (x.name !== "NotAllowedError" && x.name !== "AbortError") location.href = a.href;
+      } finally { ocupado = false; }
+    });
+  });
   if (location.protocol === "https:") $("[data-https]")?.removeAttribute("hidden");
 
   if (!mov) return;
