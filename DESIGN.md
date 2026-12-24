@@ -46,3 +46,9 @@ Los textos y páginas están en `src/build.mjs` (español e inglés juntos). Des
 - **LLC / S-Corp / C-Corp:** pestañas en celular, tabla en computadora.
 - **`.rapida`:** barra inferior de WhatsApp y llamada, solo en celular; se esconde en la portada y al llegar al cierre.
 - **Títulos:** se revelan por palabra una sola vez. Cortinas de foto con puntos en px para conservar la inclinación.
+
+## Colección de flyers 3D (`/entrega`)
+
+Seis piezas tamaño carta en cada idioma. Los fondos se modelan con el logo (dos barras y punto) en Blender: `python src/escenas.py <escena> <salida.png> .7 56` con el paquete `bpy`, y se guardan en `assets/entrega/arte/`. Escenas: abril (con `MES=APRIL` para inglés), familia, itin, mil, carta y torres. `src/escenas.py` busca Hanken Grotesk 900 en `src/fuentes/h900.ttf`, que se saca de `assets/fonts/hanken-grotesk.woff2` con fonttools. Las personas son fotos de Pexels recortadas, sin retocar. El texto y el QR se montan en `src/flyers.mjs` y `src/kit.mjs` genera PDF y PNG (`SOLO=<texto>` limita las piezas).
+
+Reglas: un solo mensaje por flyer, título en Hanken Grotesk 900 (solo aquí; en el sitio los títulos siguen en Belleza), solo azules, marino y blanco en el decorado, y nada detrás del texto pequeño.
